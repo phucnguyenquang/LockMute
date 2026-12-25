@@ -2,13 +2,29 @@
 
 LockMute silences the current default output and system alert output during screen lock. It leaves power, network, applications, notification settings and microphones alone. It cannot keep a sleeping computer awake.
 
-## Install and manage
+## Install from source with one command
 
-From this directory on macOS 26 or newer with Apple silicon and Swift command line tools, run `./install.sh` as the desktop user. The script builds optimized arm64 Swift, signs locally with an ad hoc hardened-runtime signature, tests the control logic, installs in `/Applications/LockMute.app`, and registers an embedded Aqua LaunchAgent using SMAppService. No separate login launcher is needed. Leave the bundle in place. Opening it manually shows the floating Liquid Glass panel. Click the speaker in the menu bar to open it directly. Escape and Close dismiss it without stopping protection. Dock and menu bar visibility are independent. Reopen from Finder or Spotlight if both are hidden.
+For a first install on **Apple silicon with macOS 26 or later**, open Terminal in a writable folder that doesn’t already contain a `LockMute` directory. You’ll need permission to write to `/Applications` and Apple’s Command Line Tools with the macOS 26 SDK or newer. If the tools are missing, run `xcode-select --install` once and finish the installation first.
+
+```sh
+git clone --depth 1 --branch v2.0.0 https://github.com/phucnguyenquang/LockMute.git LockMute && ./LockMute/install.sh
+```
+
+The command downloads the [v2.0.0 source](https://github.com/phucnguyenquang/LockMute/tree/v2.0.0), runs the [installer](https://github.com/phucnguyenquang/LockMute/blob/v2.0.0/install.sh), and leaves the source in `LockMute`. Git’s “detached HEAD” message is normal for a release tag. The installer builds and signs the app locally, runs its tests, installs it in `/Applications/LockMute.app`, and registers it to launch at login. No paid Apple developer account or `sudo` is needed.
+
+Look for the speaker icon in the menu bar. If macOS requests approval, allow LockMute in **System Settings → General → Login Items & Extensions**. Keep the source folder for removal.
+
+**Already installed?** The installer stops before replacing an existing app. Unlock your Mac, let audio restore, then follow the installed version’s removal instructions before upgrading. Preserve any pending device snapshots.
+
+If you already have the v2.0.0 source, run `./install.sh` from its directory. To remove this version, quit LockMute while unlocked and run `./LockMute/uninstall.sh` from the directory where you ran the one-line command.
+
+## Manage LockMute
+
+Opening LockMute from Applications shows the floating Liquid Glass panel. Click the speaker in the menu bar to open it directly. Escape and Close dismiss it without stopping protection. Dock and menu bar visibility are independent. Reopen from Finder or Spotlight if both are hidden.
 
 Pause protection persists until switched off. The login switch changes SMAppService registration without quitting the running app. Quit stops protection until the next manual launch or enabled login. The separate monitor observes unexpected exits when login is enabled. It stays idle after intentional Quit. The panel is created on first use and reused. The planner uses two ordered passes to restore volume before mute without sorting.
 
-Check System Settings → General → Login Items & Extensions → Allow in the Background for LockMute or its local developer entry. Allow it if macOS requires approval. Disabling the item stops automatic recovery too. **Unlock and let audio restore before disabling.**
+Disabling the item stops automatic recovery too. **Unlock and let audio restore before disabling.**
 
 ```sh
 bin="/Applications/LockMute.app/Contents/MacOS/LockMute"
@@ -17,7 +33,7 @@ launchctl print "gui/$UID/local.lockmute.agent.v4"
 "$bin" test
 ```
 
-Check for enabled and a running monitor PID. The app owns the instance file in its application support directory. Numeric service values 0, 2 and 3 indicate unregistered, approval required and missing respectively. Status lists default media and system IDs in order, then writable readable controls per output. A single value can represent a master control. Empty arrays mean no usable control of that kind was found. Partial channel coverage with no full alternative is unsupported. Only MacBook Pro Speakers were present at installation. Both master controls were available.
+Check for enabled and a running monitor PID. The app owns the instance file in its application support directory. Numeric service values 0, 2 and 3 indicate unregistered, approval required and missing respectively. Status lists default media and system IDs in order, then writable readable controls per output. A single value can represent a master control. Empty arrays mean no usable control of that kind was found. Partial channel coverage with no full alternative is unsupported.
 
 ## How it works
 

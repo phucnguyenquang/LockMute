@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>local.lockmute.v2</string>
+<key>CFBundleIdentifier</key><string>local.lockmute.v4</string>
 <key>CFBundleExecutable</key><string>LockMute</string>
 <key>CFBundleName</key><string>LockMute</string>
+<key>CFBundleIconFile</key><string>LockMute.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
-<key>LSBackgroundOnly</key><true/>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>2.0</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSUIElement</key><true/>
 </dict></plist>
